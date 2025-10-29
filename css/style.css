@@ -1,0 +1,79 @@
+:root{
+    --tamanhoPersonagem: calc(1248px / 6);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.botao {
+    background-color: palevioletred;
+    padding: 10px;
+    width: 300px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition-property: background-color;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out;
+}
+
+.botao:hover {
+    background-color: paleturquoise;
+    transform: scale(1.05);
+}
+
+.carregando {
+    width: 100px;
+    height: 100px;
+    border: 5px solid #e0e0e0;
+    border-top-color: purple;
+    margin: 50px;
+    background-color: peachpuff;
+    border-radius: 50%;
+    animation: carregando 1s linear infinite;
+}
+
+@keyframes carregando {
+    from {
+        transform: rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+.personagem {
+    width: var(--tamanhoPersonagem);
+    height: 208px;
+    background-image: url('../img/sprite_menina.png');
+    filter: drop-shadow(40px 3px 3px grey);
+    animation: andar 900ms steps(6) infinite, mover 3s linear infinite;
+}
+
+@keyframes andar {
+    from {
+        background-position: 0px;
+    }
+
+    to {
+        background-position: -1248px;
+    }
+}
+
+@keyframes mover {
+    from {
+        transform: translateX(0px);
+    }
+
+    to {
+        transform: translateX(100vw);
+    }
+}
+
